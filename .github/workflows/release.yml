@@ -45,7 +45,7 @@ jobs:
             echo "SIGNING_KEY_PASSWORD=${{ secrets.SIGNING_KEY_PASSWORD }}"
           } >> "$GITHUB_ENV"
       - name: Lint and unit tests
-        run: ./gradlew :app:lintRelease :app:testReleaseUnitTest
+        run: ./gradlew :app:lintRelease :app:testDebugUnitTest -Proborazzi.test.verify=true
       - name: Build release APK and AAB
         run: ./gradlew :app:assembleRelease :app:bundleRelease
       - name: Collect artifacts
